@@ -1,0 +1,65 @@
+<!DOCTYPE html> 
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pre-Creasing Guide</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="icon" href="./Images/favicon.svg">
+    </head>
+    <body>
+        <header>
+            <img src="./Images/favicon.svg" class="logo">
+            <h1> Pre-Creasing Guide </h1>
+            <label for="UploadFile" title="Upload .svg, .fold, .opx or .cp files only."> 
+                Import Files
+                <img src="./Images/Upload File Logo.png" id="UploadFileIcon">
+            </label>
+            <input type="file" id="UploadFile" accept=".svg, .fold, .opx, .cp" hidden>
+        </header>
+        <main>
+            <!-- Sidebar Console Log -->
+            <div id="sidebar" class="sidebar collapsed"> <!-- Starts with sidebar closed-->
+                <div class="sidebarHeader">
+                    <span id="title"> [>...] Console Log </span>
+                    <button id="clearlog"> Clear </button>
+                </div>
+                <div id="consolelog"></div>
+            </div>
+            <button id="sidebarToggle" title="Console Log (C)"> Console Log </button>
+            <!-- End of Sidebar Console Log-->
+            
+            <!-- Display for .FOLD files-->
+             <div id="Display">
+
+                <div id="controls">
+                    <button id="prev"  title="Previous step (←)">⏮</button>
+                    <button id="play"  title="Play / Pause (Space)">▶</button>
+                    <button id="next"  title="Next step (→)">⏭</button>
+                    <button id="reset" title="Reset (R)">⟲</button>
+                    <span id="stepCounter"> Step: 0 / 0 </span>
+                    <!-- Name of the file being shown. Filled in by main.js when a .FOLD file is accepted -->
+                    <span id="fileName" title="No file loaded"> No file loaded </span>
+                </div>
+
+                <div id="canvases">
+                    <!-- Extra 2px on each side to prevent boundary lines from being cut off during rendering-->
+                    <svg id="foldDisplay" viewBox = "-3 -3 1006 1006"></svg>
+                    <svg id="guideDisplay" viewBox = "-3 -3 1006 1006"></svg>
+                </div>
+
+                <div id="legend">
+                    <span><i class="swatch" style ="background-color: red"></i> - Mountain Fold </span>
+                    <span><i class="swatch" style ="background-color: blue"></i> - Valley Fold </span>
+                    <span><i class="swatch" style ="background-color: black"></i> - Boundary Line </span>
+                    <span><i class="swatch" style ="background-color: gray"></i> - Flat/Unassigned Fold </span>
+                    <span><i class="swatch" style ="background-color: orange"></i> - Selection </span>
+                    <span><i class="swatch" style="background-color: #2bb673"></i> - Current Pre-Crease </span>
+                    <span><i class="swatch" style="background-color: #8605b5"></i> - Fold Reference </span>
+                    <span><i class="swatch" style="background: repeating-linear-gradient(90deg, #7a7a7a 0 4px, transparent 4px 7px)"></i> -Auxiliary Crease </span>
+                </div>
+             </div>
+        </main>
+        <script type="module" src="main.js"></script>
+    </body>
+</html>
